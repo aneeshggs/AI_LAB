@@ -1,0 +1,37 @@
+
+def unify(x, y, sub):
+    if x in sub:
+        x = sub[x]
+
+    if y in sub:
+        y = sub[y]
+
+    if x == y:
+        return True
+
+    if x.startswith("?"):
+        sub[x] = y
+        return True
+
+    if y.startswith("?"):
+        sub[y] = x
+        return True
+
+    return False
+
+a = ["?x", "John"]
+b = ["Mary", "?y"]
+
+sub = {}
+success = True
+
+for i in range(len(a)):
+    if not unify(a[i], b[i], sub):
+        success = False
+        break
+
+if success:
+    print("Unification Successful")
+    print("Substitution:", sub)
+else:
+    print("Unification Failed")
