@@ -1,0 +1,84 @@
+
+def match(pattern, fact, sub):
+    if pattern[0] != fact[0]:
+        return None
+
+    for p, v in zip(pattern[1:], fact[1:]):
+        if p.startswith("?"):
+            if p in sub and sub[p] != v:
+                return None
+            sub[p] = v
+
+        elif p != v:
+            return None
+
+    return sub
+
+
+def find_matches(premises, facts, sub, i=0):
+    if i == len(premises):
+        return [sub]
+
+    result = []
+
+    for fact in facts:
+        new_sub = match(premises[i], fact, sub.copy())
+
+        if new_sub is not None:
+            result += find_matches(
+                premises, facts, new_sub, i+1
+            )
+
+    return result
+
+
+facts = {
+    ("Parent", "A", "B"),
+    ("Parent", "B", "C"),
+    ("Parent", "C", "D")
+}
+
+rules = [
+    (
+        [("Parent", "?x", "?y")],
+        ("Ancestor", "?x", "?y")
+    ),
+    (
+        [
+            ("Parent", "?x", "?y"),
+            ("Ancestor", "?y", "?z")
+        ],
+        ("Ancestor", "?x", "?z")
+    )
+]
+
+while True:
+    new_found = False
+
+    for premises, conclusion in rules:
+        matches = find_matches(
+            premises, list(facts), {}
+        )
+
+        for sub in matches:
+            new_fact = tuple(
+                sub.get(x, x) for x in conclusion
+            )
+
+            if new_fact not in facts:
+                facts.add(new_fact)
+                new_found = True
+
+    if not new_found:
+        break
+
+print("Knowledge Base:")
+for fact in sorted(facts):
+    print(fact)
+
+query = ("Ancestor", "A", "D")
+
+if query in facts:
+    print("\nQuery Proved!")
+else:
+    print("\nQuery Not Proved!")
