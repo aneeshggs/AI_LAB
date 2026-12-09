@@ -1,0 +1,21 @@
+
+def f(x):
+    return -(x - 5)**2 + 25
+
+x = 0
+
+while True:
+    next1 = x + 1
+    next2 = x - 1
+
+    if f(next1) > f(x):
+        x = next1
+
+    elif f(next2) > f(x):
+        x = next2
+
+    else:
+        break
+
+print("Best solution:", x)
+print("Maximum value:", f(x))
