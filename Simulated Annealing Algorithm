@@ -1,0 +1,30 @@
+
+import random
+import math
+
+def f(x):
+    return (x - 3)**2
+
+x = 10
+best = x
+temp = 100
+
+while temp > 0.1:
+    new = x + random.choice([-1, 1])
+
+    if new < 0 or new > 10:
+        temp = temp * 0.95
+        continue
+
+    diff = f(new) - f(x)
+
+    if diff < 0 or random.random() < math.exp(-diff/temp):
+        x = new
+
+    if f(x) < f(best):
+        best = x
+
+    temp = temp * 0.95
+
+print("Best solution:", best)
+print("Minimum value:", f(best))
