@@ -1,0 +1,24 @@
+
+P = "P(x)"
+Q = "Q(x)"
+R = "R(x)"
+
+print("Original FOL Statement:")
+print("For all x: P(x) -> (Q(x) AND R(x))")
+
+print("\nStep 1: Remove implication")
+print("NOT P(x) OR (Q(x) AND R(x))")
+
+print("\nStep 2: Apply distributive law")
+
+clauses = []
+
+for value in [Q, R]:
+    clauses.append(["NOT " + P, value])
+
+print("\nCNF Form:")
+
+for clause in clauses:
+    print("(" + " OR ".join(clause) + ")")
+
+print("Conversion Completed!")
