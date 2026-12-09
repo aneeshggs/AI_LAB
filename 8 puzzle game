@@ -1,0 +1,62 @@
+
+from collections import deque
+
+start = (1, 2, 3,
+         4, 0, 6,
+         7, 5, 8)
+
+goal = (1, 2, 3,
+        4, 5, 6,
+        7, 8, 0)
+
+q = deque([start])
+visited = {start}
+parent = {start: None}
+
+while q:
+    state = q.popleft()
+
+    if state == goal:
+        break
+
+    zero = state.index(0)
+    moves = [zero-3, zero+3, zero-1, zero+1]
+
+    for m in moves:
+        if m < 0 or m >= 9:
+            continue
+
+        if zero % 3 == 0 and m == zero-1:
+            continue
+
+        if zero % 3 == 2 and m == zero+1:
+            continue
+
+        new = list(state)
+        new[zero], new[m] = new[m], new[zero]
+        new = tuple(new)
+
+        if new not in visited:
+            visited.add(new)
+            parent[new] = state
+            q.append(new)
+
+path = []
+s = goal
+
+if s in parent:
+    while s is not None:
+        path.append(s)
+        s = parent[s]
+
+    path.reverse()
+
+    for p in path:
+        print(p[0:3])
+        print(p[3:6])
+        print(p[6:9])
+        print()
+
+    print("Puzzle Solved!")
+else:
+    print("No solution found")
