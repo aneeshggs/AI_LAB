@@ -1,0 +1,60 @@
+
+def negate(x):
+    if x.startswith("~"):
+        return x[1:]
+    return "~" + x
+
+def resolve(c1, c2):
+    result = set()
+
+    for x in c1:
+        y = negate(x)
+
+        if y in c2:
+            new = (c1 - {x}) | (c2 - {y})
+
+            if not any(negate(a) in new for a in new):
+                result.add(frozenset(new))
+
+    return result
+
+clauses = {
+    frozenset(["P"]),
+    frozenset(["~P", "Q"]),
+    frozenset(["~Q"])
+}
+
+found = False
+
+while True:
+    new_clauses = set()
+    old = list(clauses)
+
+    for i in range(len(old)):
+        for j in range(i + 1, len(old)):
+            result = resolve(old[i], old[j])
+
+            if frozenset() in result:
+                found = True
+                break
+
+            new_clauses.update(result)
+
+        if found:
+            break
+
+    if found:
+        break
+
+    new_clauses = new_clauses - clauses
+
+    if not new_clauses:
+        break
+
+    clauses.update(new_clauses)
+
+if found:
+    print("Empty clause obtained")
+    print("Query Q is proved!")
+else:
+    print("Query could not be proved")
