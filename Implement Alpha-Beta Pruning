@@ -1,0 +1,47 @@
+
+def alphabeta(node, alpha, beta, maximizing):
+
+    if isinstance(node, int):
+        return node
+
+    if maximizing:
+        best = -999
+
+        for child in node:
+            value = alphabeta(
+                child, alpha, beta, False
+            )
+
+            best = max(best, value)
+            alpha = max(alpha, best)
+
+            if beta <= alpha:
+                break
+
+        return best
+
+    else:
+        best = 999
+
+        for child in node:
+            value = alphabeta(
+                child, alpha, beta, True
+            )
+
+            best = min(best, value)
+            beta = min(beta, best)
+
+            if beta <= alpha:
+                break
+
+        return best
+
+
+tree = [
+    [[3, 5], [6, 9]],
+    [[1, 2], [0, -1]]
+]
+
+result = alphabeta(tree, -999, 999, True)
+
+print("Optimal Value:", result)
