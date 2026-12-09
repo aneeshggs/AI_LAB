@@ -1,0 +1,19 @@
+
+from itertools import product
+
+entails = True
+
+for P, Q in product([True, False], repeat=2):
+
+    KB = P and (not P or Q)
+
+    if KB:
+        print("P =", P, "Q =", Q)
+
+        if not Q:
+            entails = False
+
+if entails:
+    print("KB entails Q")
+else:
+    print("KB does not entail Q")
